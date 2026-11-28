@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="dn-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b5bdb"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="dn-page" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8eefc"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#dn-bg)"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="14.75" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <!-- Clean note page with folded corner -->
+  <path d="M16 14.5C16 12.6 17.6 11 19.5 11H38L48 21V49.5C48 51.4 46.4 53 44.5 53H19.5C17.6 53 16 51.4 16 49.5V14.5Z" fill="url(#dn-page)"/>
+  <path d="M38 11V18.5C38 19.9 39.1 21 40.5 21H48L38 11Z" fill="#bac8f6"/>
+  <!-- Note lines -->
+  <rect x="22" y="24" width="16" height="3.2" rx="1.6" fill="#2b45b8"/>
+  <rect x="22" y="31" width="20" height="2.8" rx="1.4" fill="#64748b" fill-opacity="0.65"/>
+  <rect x="22" y="37" width="14" height="2.8" rx="1.4" fill="#64748b" fill-opacity="0.45"/>
+  <!-- AI sparkle dot accent -->
+  <circle cx="42" cy="43.5" r="4.5" fill="#3b5bdb"/>
+  <path d="M42 40.5L42.7 42.8L45 43.5L42.7 44.2L42 46.5L41.3 44.2L39 43.5L41.3 42.8L42 40.5Z" fill="#ffffff"/>
+</svg>
