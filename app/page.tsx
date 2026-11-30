@@ -24,6 +24,7 @@ import {
   Quote,
   RotateCcw,
   Search,
+  Sparkles,
   Sun,
   Tag,
   Trash2,
@@ -103,6 +104,7 @@ export default function DotNotesWorkspace() {
   const [search, setSearch] = useState('');
   const [editorMode, setEditorMode] = useState<EditorMode>('split');
   const [tagDraft, setTagDraft] = useState('');
+  const [aiOpen, setAiOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [importing, setImporting] = useState('');
@@ -393,9 +395,8 @@ export default function DotNotesWorkspace() {
             <Menu size={19} />
           </button>
           <div className="brand">
-            <img src="/favicon.svg" alt="" width={28} height={28} />
+            <img src="/favicon.svg" alt="Dot Notes" width={26} height={26} />
             <span>Dot Notes</span>
-            <span className="brand-badge">Study · Work</span>
           </div>
         </div>
 
@@ -645,6 +646,15 @@ export default function DotNotesWorkspace() {
                     </button>
                   </div>
 
+                  <button
+                    type="button"
+                    className={`btn sm${aiOpen ? ' primary' : ''}`}
+                    onClick={() => setAiOpen((v) => !v)}
+                    title="Toggle Dobal AI Study & Work Actions"
+                  >
+                    <Sparkles size={14} /> Dobal AI
+                  </button>
+
                   <div className="editor-icon-actions">
                     <button
                       type="button"
@@ -724,25 +734,27 @@ export default function DotNotesWorkspace() {
                 </div>
               </div>
 
-              <AiStudioPanel
-                key={activeNote.id}
-                title={activeNote.title}
-                folder={activeNote.folder}
-                content={activeNote.content}
-                onAppend={(md) => {
-                  updateActiveNote({ content: activeNote.content + md });
-                  showNotice('Appended Dobal AI output to your note');
-                }}
-                onSaveAsNew={(newTitle, md) => {
-                  createNote({
-                    title: newTitle,
-                    content: md,
-                    folder: activeNote.folder,
-                    tags: [...new Set([...activeNote.tags, 'dobal-ai'])],
-                  });
-                  showNotice('Saved Dobal AI output as a new note');
-                }}
-              />
+              {aiOpen && (
+                <AiStudioPanel
+                  key={activeNote.id}
+                  title={activeNote.title}
+                  folder={activeNote.folder}
+                  content={activeNote.content}
+                  onAppend={(md) => {
+                    updateActiveNote({ content: activeNote.content + md });
+                    showNotice('Appended Dobal AI output to your note');
+                  }}
+                  onSaveAsNew={(newTitle, md) => {
+                    createNote({
+                      title: newTitle,
+                      content: md,
+                      folder: activeNote.folder,
+                      tags: [...new Set([...activeNote.tags, 'dobal-ai'])],
+                    });
+                    showNotice('Saved Dobal AI output as a new note');
+                  }}
+                />
+              )}
 
               {editorMode !== 'preview' && (
                 <div className="fmt-bar" role="toolbar" aria-label="Markdown formatting">

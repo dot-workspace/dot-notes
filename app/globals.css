@@ -831,3 +831,110 @@ html, body {
   .editor-header, .md-preview-wrap { border: 0; padding: 0; }
   .md-input { display: none !important; }
 }
+
+/* ---- Clean, Calm Notion / Apple Notes UI Polish ---- */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f5f4;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --line: #ecebe7;
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+  --accent-ink: #92400e;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f1115;
+  --surface: #14171d;
+  --surface-2: #1e222b;
+  --ink: #f5f5f4;
+  --muted: #a1a1aa;
+  --line: #232732;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-ink: #fcd34d;
+}
+
+.topbar {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  height: 56px;
+}
+
+.search-box {
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+
+.sidebar {
+  background: var(--surface-2);
+  border-right: 1px solid var(--line);
+}
+
+.note-card {
+  border-radius: 10px;
+  padding: 11px 12px;
+  transition: background 0.12s ease;
+}
+
+.note-card.active {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.editor-pane {
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 36px 110px;
+  gap: 16px;
+}
+
+.editor-header {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 0 16px;
+  gap: 12px;
+}
+
+.title-input {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.fmt-bar {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 4px 0 10px;
+}
+
+.editor-textarea {
+  font-size: 15.5px;
+  line-height: 1.75;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 8px 0 !important;
+}
+
+.preview-pane {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 8px 0 !important;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+@media (max-width: 760px) {
+  .editor-pane { padding: 18px 16px 96px; }
+  .title-input { font-size: 24px; }
+}
