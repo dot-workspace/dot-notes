@@ -98,6 +98,8 @@ export function createStarterNotes(): Note[] {
   ];
 }
 
+const LEGACY_STARTER_IDS = new Set(['starter-study-os', 'starter-work-meeting']);
+
 export function loadLocalNotes(): Note[] {
   if (typeof window === 'undefined') return [];
   try {
@@ -105,7 +107,13 @@ export function loadLocalNotes(): Note[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed as Note[];
+    const list = parsed as Note[];
+    // Auto-clean old pre-seeded starter notes if user hasn't created any own notes
+    if (list.length > 0 && list.every((n) => LEGACY_STARTER_IDS.has(n.id))) {
+      saveLocalNotes([]);
+      return [];
+    }
+    return list;
   } catch {
     return [];
   }
