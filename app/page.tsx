@@ -394,13 +394,23 @@ export default function DotNotesWorkspace() {
           >
             <Menu size={19} />
           </button>
-          <div className="brand">
+          <button
+            type="button"
+            className="brand"
+            aria-label="Dot Notes Home"
+            onClick={() => {
+              setFilter('all');
+              setSearch('');
+              setSidebarOpen(false);
+              if (typeof window !== 'undefined') window.scrollTo(0, 0);
+            }}
+          >
             <img src="/favicon.svg" alt="Dot Notes" width={30} height={30} />
             <div className="brand-lockup">
               <strong>dot notes</strong>
               <span>smart notes</span>
             </div>
-          </div>
+          </button>
         </div>
 
         <label className="search-box" aria-label="Search notes">

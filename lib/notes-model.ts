@@ -99,19 +99,15 @@ export function createStarterNotes(): Note[] {
 }
 
 export function loadLocalNotes(): Note[] {
-  if (typeof window === 'undefined') return createStarterNotes();
+  if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      const starters = createStarterNotes();
-      saveLocalNotes(starters);
-      return starters;
-    }
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return createStarterNotes();
+    if (!Array.isArray(parsed)) return [];
     return parsed as Note[];
   } catch {
-    return createStarterNotes();
+    return [];
   }
 }
 
