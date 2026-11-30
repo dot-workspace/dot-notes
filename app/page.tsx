@@ -395,8 +395,11 @@ export default function DotNotesWorkspace() {
             <Menu size={19} />
           </button>
           <div className="brand">
-            <img src="/favicon.svg" alt="Dot Notes" width={26} height={26} />
-            <span>Dot Notes</span>
+            <img src="/favicon.svg" alt="Dot Notes" width={30} height={30} />
+            <div className="brand-lockup">
+              <strong>dot notes</strong>
+              <span>smart notes</span>
+            </div>
           </div>
         </div>
 
