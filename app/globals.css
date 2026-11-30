@@ -78,7 +78,17 @@ html, body {
   font-size: 16px;
   letter-spacing: -0.02em;
   white-space: nowrap;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 10px;
+  text-align: left;
+  transition: background-color 0.15s;
 }
+.brand:hover { background: var(--surface-2); }
 
 .brand-badge {
   font-size: 11px;
