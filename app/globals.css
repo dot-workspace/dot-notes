@@ -1049,9 +1049,16 @@ html, body {
 @media (max-width: 820px) {
   .topbar {
     flex-wrap: wrap;
+    flex-shrink: 0;
     height: auto;
     padding: 10px 12px;
     gap: 8px;
+  }
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
   }
   .search-box {
     order: 3;
